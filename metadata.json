@@ -1,0 +1,6 @@
+{
+  "name": "ProfileMe",
+  "description": "An elegant, responsive personal profile creation website with live preview, validation, local auto-save, unique profile IDs, and JSON export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

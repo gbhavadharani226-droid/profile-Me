@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProfileMe — Create Your Professional Profile</title>
+    <meta
+      name="description"
+      content="An elegant, responsive personal profile creation website with live preview, validation, local auto-save, unique profile IDs, and JSON export."
+    />
+    <meta property="og:title" content="ProfileMe — Create Your Professional Profile" />
+    <meta
+      property="og:description"
+      content="Build a polished personal, academic, and career profile with instant live preview, local draft auto-save, and JSON export."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#5B1424" />
+
+    <!-- Editorial Typography: Playfair Display (headings), Plus Jakarta Sans (body), JetBrains Mono (IDs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+
+  <body id="top">
+    <!-- Accessible skip link for keyboard users -->
+    <a class="skip-link" href="#main-content">Skip to profile form</a>
+
+    <!-- =================================================================== -->
+    <!-- Navigation Bar (Three-Zone Layout: Logo — Links — Primary Action)   -->
+    <!-- =================================================================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Logo -->
+        <a href="#top" class="brand-wordmark" aria-label="ProfileMe home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#5B1424" stroke="#B58E49" stroke-width="1.25" />
+            <path
+              d="M11 22.5V9.5H16.2C18.9 9.5 20.6 10.9 20.6 13.3C20.6 15.7 18.9 17.1 16.2 17.1H13.4"
+              stroke="#F8F4EC"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="19.8" cy="21" r="2" fill="#D5B16A" />
+          </svg>
+          <span class="brand-text">Profile<span class="brand-gold">Me</span></span>
+        </a>
+
+        <!-- Zone 2: Section Navigation Links -->
+        <nav class="site-nav" id="primary-nav" aria-label="Profile sections">
+          <a href="#section-personal" class="nav-link" data-section="section-personal">Personal</a>
+          <a href="#section-education" class="nav-link" data-section="section-education">Education</a>
+          <a href="#section-professional" class="nav-link" data-section="section-professional">Professional</a>
+          <a href="#section-about" class="nav-link" data-section="section-about">About</a>
+          <a href="#section-contact" class="nav-link" data-section="section-contact">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Primary Action & Mobile Menu Button -->
+        <div class="header-actions">
+          <a href="#section-personal" class="btn btn-primary btn-sm header-cta" id="header-start-btn">
+            Start Building
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 7H20M4 12H20M4 17H20"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile section navigation" hidden>
+        <div class="container mobile-nav-list">
+          <a href="#section-personal" class="mobile-nav-link">01. Personal Information</a>
+          <a href="#section-education" class="mobile-nav-link">02. Educational Background</a>
+          <a href="#section-professional" class="mobile-nav-link">03. Professional Information</a>
+          <a href="#section-about" class="mobile-nav-link">04. About You</a>
+          <a href="#section-contact" class="mobile-nav-link">05. Social &amp; Contact Details</a>
+          <a href="#preview-panel" class="mobile-nav-link mobile-nav-link-accent">View Live Profile Preview</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- Hero Section & Animated Completion Progress Indicator               -->
+    <!-- =================================================================== -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Personal Profile Studio</p>
+          <h1 class="hero-title">Create Your Professional Profile</h1>
+          <p class="hero-subtitle">
+            Bring your personal details, academic background, skills, and story together in one refined
+            profile. Preview every update live, keep your draft saved automatically in this browser, and
+            export your finished record as JSON.
+          </p>
+        </div>
+
+        <!-- Completion Progress Panel -->
+        <div class="progress-card" aria-label="Form completion progress">
+          <div class="progress-header">
+            <span class="progress-label">Profile Completion</span>
+            <span class="progress-percent" id="progress-percent">0%</span>
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            id="progress-bar-role"
+            aria-label="Profile completion percentage"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-count">0 of 27 fields completed</span>
+            <span aria-hidden="true" class="meta-sep">·</span>
+            <span id="save-status">Drafts save automatically</span>
+          </div>
+
+          <!-- Interactive Section Checkpoints -->
+          <ol class="section-steps" aria-label="Jump to form section">
+            <li>
+              <a href="#section-personal" class="step-link" data-step="personal">
+                <span class="step-index" aria-hidden="true">01</span>
+                <span class="step-name">Personal</span>
+              </a>
+            </li>
+            <li>
+              <a href="#section-education" class="step-link" data-step="education">
+                <span class="step-index" aria-hidden="true">02</span>
+                <span class="step-name">Education</span>
+              </a>
+            </li>
+            <li>
+              <a href="#section-professional" class="step-link" data-step="professional">
+                <span class="step-index" aria-hidden="true">03</span>
+                <span class="step-name">Career</span>
+              </a>
+            </li>
+            <li>
+              <a href="#section-about" class="step-link" data-step="about">
+                <span class="step-index" aria-hidden="true">04</span>
+                <span class="step-name">About</span>
+              </a>
+            </li>
+            <li>
+              <a href="#section-contact" class="step-link" data-step="contact">
+                <span class="step-index" aria-hidden="true">05</span>
+                <span class="step-name">Contact</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Main Two-Column Workspace: Vertical Form + Sticky Live Preview      -->
+    <!-- =================================================================== -->
+    <main id="main-content" class="workspace-section">
+      <div class="container">
+        <!-- Quick jump link visible on tablet/mobile where preview stacks below -->
+        <div class="mobile-jump-bar">
+          <a href="#preview-panel" class="mobile-jump-link">
+            <span>Jump to Live Profile Preview</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 5V19M12 19L6 13M12 19L18 13"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- =============================================================== -->
+          <!-- Left Column: Five-Section Profile Creation Form                 -->
+          <!-- =============================================================== -->
+          <form id="profile-form" class="profile-form" novalidate>
+            <!-- SECTION 1: PERSONAL INFORMATION -->
+            <section class="form-section" id="section-personal" aria-labelledby="heading-personal">
+              <header class="section-header">
+                <p class="section-eyebrow">Section 01</p>
+                <h2 id="heading-personal" class="section-title">Personal Information</h2>
+                <p class="section-desc">
+                  Introduce yourself with your core identity and contact details. Fields marked
+                  <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span>
+                  are required.
+                </p>
+              </header>
+
+              <div class="field-grid">
+                <!-- Profile Photo Upload -->
+                <div class="field-group field-full">
+                  <label for="profile-photo" class="field-label">Profile Photo</label>
+                  <div class="photo-dropzone" id="photo-dropzone">
+                    <div class="photo-thumb-wrap" aria-hidden="true">
+                      <img id="form-photo-thumb" class="photo-thumb" alt="" hidden />
+                      <span id="form-photo-placeholder" class="photo-placeholder">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                          <circle cx="12" cy="8.5" r="3.75" stroke="currentColor" stroke-width="1.5" />
+                          <path
+                            d="M5 19.5C5.9 16.2 8.7 14.2 12 14.2C15.3 14.2 18.1 16.2 19 19.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+
+                    <div class="photo-dropzone-body">
+                      <p class="photo-title" id="photo-status-text">Upload a portrait or headshot</p>
+                      <p class="field-hint">Drag and drop an image here, or browse. JPG, PNG, or WebP up to 5 MB.</p>
+                      <div class="photo-actions">
+                        <label for="profile-photo" class="btn btn-secondary btn-sm">Choose Photo</label>
+                        <button type="button" id="remove-photo-btn" class="btn-text-danger" hidden>
+                          Remove photo
+                        </button>
+                      </div>
+                    </div>
+
+                    <input
+                      type="file"
+                      id="profile-photo"
+                      name="profilePhoto"
+                      class="sr-only"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                    />
+                  </div>
+                  <p class="field-error" id="error-profile-photo" role="alert" hidden></p>
+                </div>
+
+                <!-- Full Name -->
+                <div class="field-group field-full">
+                  <label for="full-name" class="field-label">
+                    Full Name <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="full-name"
+                    name="fullName"
+                    class="field-input"
+                    placeholder="e.g., Ananya Sharma"
+                    autocomplete="name"
+                    required
+                    aria-describedby="error-full-name"
+                  />
+                  <p class="field-error" id="error-full-name" role="alert" hidden></p>
+                </div>
+
+                <!-- Date of Birth -->
+                <div class="field-group">
+                  <label for="dob" class="field-label">
+                    Date of Birth <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="dob"
+                    name="dob"
+                    class="field-input"
+                    autocomplete="bday"
+                    required
+                    aria-describedby="error-dob"
+                  />
+                  <p class="field-error" id="error-dob" role="alert" hidden></p>
+                </div>
+
+                <!-- Gender -->
+                <div class="field-group">
+                  <label for="gender" class="field-label">Gender</label>
+                  <select id="gender" name="gender" class="field-input field-select" aria-describedby="error-gender">
+                    <option value="">Select gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                  <p class="field-error" id="error-gender" role="alert" hidden></p>
+                </div>
+
+                <!-- Email Address -->
+                <div class="field-group">
+                  <label for="email" class="field-label">
+                    Email Address <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="field-input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                    aria-describedby="error-email"
+                  />
+                  <p class="field-error" id="error-email" role="alert" hidden></p>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="field-group">
+                  <label for="phone" class="field-label">
+                    Phone Number <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="field-input"
+                    placeholder="+91 98765 43210"
+                    autocomplete="tel"
+                    required
+                    aria-describedby="error-phone"
+                  />
+                  <p class="field-error" id="error-phone" role="alert" hidden></p>
+                </div>
+
+                <!-- Country -->
+                <div class="field-group">
+                  <label for="country" class="field-label">
+                    Country <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="country"
+                    name="country"
+                    class="field-input"
+                    placeholder="e.g., India"
+                    autocomplete="country-name"
+                    required
+                    aria-describedby="error-country"
+                  />
+                  <p class="field-error" id="error-country" role="alert" hidden></p>
+                </div>
+
+                <!-- City -->
+                <div class="field-group">
+                  <label for="city" class="field-label">
+                    City <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    class="field-input"
+                    placeholder="e.g., Chennai"
+                    autocomplete="address-level2"
+                    required
+                    aria-describedby="error-city"
+                  />
+                  <p class="field-error" id="error-city" role="alert" hidden></p>
+                </div>
+
+                <!-- Address -->
+                <div class="field-group field-full">
+                  <label for="address" class="field-label">Address</label>
+                  <textarea
+                    id="address"
+                    name="address"
+                    class="field-input field-textarea"
+                    rows="2"
+                    placeholder="Street address, apartment, or postal code"
+                    autocomplete="street-address"
+                    aria-describedby="error-address"
+                  ></textarea>
+                  <p class="field-error" id="error-address" role="alert" hidden></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 2: EDUCATIONAL BACKGROUND -->
+            <section class="form-section" id="section-education" aria-labelledby="heading-education">
+              <header class="section-header">
+                <p class="section-eyebrow">Section 02</p>
+                <h2 id="heading-education" class="section-title">Educational Background</h2>
+                <p class="section-desc">
+                  Share your academic qualification, institution, field of study, and notable honours.
+                </p>
+              </header>
+
+              <div class="field-grid">
+                <!-- Highest Qualification -->
+                <div class="field-group">
+                  <label for="qualification" class="field-label">
+                    Highest Qualification <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span>
+                  </label>
+                  <select
+                    id="qualification"
+                    name="qualification"
+                    class="field-input field-select"
+                    required
+                    aria-describedby="error-qualification"
+                  >
+                    <option value="">Select qualification</option>
+                    <option value="High School / Secondary">High School / Secondary</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Associate Degree">Associate Degree</option>
+                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                    <option value="Master's Degree">Master's Degree</option>
+                    <option value="Doctorate / PhD">Doctorate / PhD</option>
+                    <option value="Professional Certification">Professional Certification</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <p class="field-error" id="error-qualification" role="alert" hidden></p>
+                </div>
+
+                <!-- Current Educational Status -->
+                <div class="field-group">
+                  <label for="edu-status" class="field-label">Current Educational Status</label>
+                  <select id="edu-status" name="eduStatus" class="field-input field-select">
+                    <option value="">Select status</option>
+                    <option value="Undergraduate Student">Undergraduate Student</option>
+                    <option value="Postgraduate Student">Postgraduate Student</option>
+                    <option value="High School Student">High School Student</option>
+                    <option value="Graduated">Graduated</option>
+                    <option value="Pursuing Certification">Pursuing Certification</option>
+                    <option value="Self-Taught / Lifelong Learner">Self-Taught / Lifelong Learner</option>
+                  </select>
+                </div>
+
+                <!-- College / University Name -->
+                <div class="field-group field-full">
+                  <label for="institution" class="field-label">College / University Name</label>
+                  <input
+                    type="text"
+                    id="institution"
+                    name="institution"
+                    class="field-input"
+                    placeholder="e.g., Anna University"
+                  />
+                </div>
+
+                <!-- Department or Major -->
+                <div class="field-group">
+                  <label for="major" class="field-label">Department or Major</label>
+                  <input
+                    type="text"
+                    id="major"
+                    name="major"
+                    class="field-input"
+                    placeholder="e.g., Computer Science &amp; Engineering"
+                  />
+                </div>
+
+                <!-- Graduation Year -->
+                <div class="field-group">
+                  <label for="grad-year" class="field-label">Graduation Year</label>
+                  <input
+                    type="number"
+                    id="grad-year"
+                    name="gradYear"
+                    class="field-input"
+                    placeholder="e.g., 2027"
+                    min="1950"
+                    max="2040"
+                    inputmode="numeric"
+                    aria-describedby="error-grad-year"
+                  />
+                  <p class="field-error" id="error-grad-year" role="alert" hidden></p>
+                </div>
+
+                <!-- Academic Achievements -->
+                <div class="field-group field-full">
+                  <label for="achievements" class="field-label">Academic Achievements</label>
+                  <textarea
+                    id="achievements"
+                    name="achievements"
+                    class="field-input field-textarea"
+                    rows="3"
+                    placeholder="Scholarships, Dean's List, hackathon awards, GPA highlights, or publications"
+                  ></textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 3: PROFESSIONAL INFORMATION -->
+            <section class="form-section" id="section-professional" aria-labelledby="heading-professional">
+              <header class="section-header">
+                <p class="section-eyebrow">Section 03</p>
+                <h2 id="heading-professional" class="section-title">Professional Information</h2>
+                <p class="section-desc">
+                  Highlight your current role, experience, technical toolkit, spoken languages, and goals.
+                </p>
+              </header>
+
+              <div class="field-grid">
+                <!-- Current Occupation -->
+                <div class="field-group">
+                  <label for="occupation" class="field-label">Current Occupation</label>
+                  <input
+                    type="text"
+                    id="occupation"
+                    name="occupation"
+                    class="field-input"
+                    placeholder="e.g., Frontend Developer / Student"
+                  />
+                </div>
+
+                <!-- Experience Level -->
+                <div class="field-group">
+                  <label for="experience" class="field-label">Experience Level</label>
+                  <select id="experience" name="experience" class="field-input field-select">
+                    <option value="">Select experience level</option>
+                    <option value="Student / Fresher">Student / Fresher</option>
+                    <option value="Entry Level (0–1 yrs)">Entry Level (0–1 yrs)</option>
+                    <option value="Junior (1–3 yrs)">Junior (1–3 yrs)</option>
+                    <option value="Mid-Level (3–5 yrs)">Mid-Level (3–5 yrs)</option>
+                    <option value="Senior (5–8 yrs)">Senior (5–8 yrs)</option>
+                    <option value="Lead / Principal (8+ yrs)">Lead / Principal (8+ yrs)</option>
+                    <option value="Executive">Executive</option>
+                  </select>
+                </div>
+
+                <!-- Technical Skills with Add Skill Button -->
+                <div class="field-group field-full">
+                  <label for="skill-input" class="field-label">Technical Skills</label>
+                  <div class="skill-input-row">
+                    <input
+                      type="text"
+                      id="skill-input"
+                      class="field-input"
+                      placeholder="e.g., JavaScript, HTML5, CSS3, Python, Git"
+                      maxlength="40"
+                      aria-describedby="skill-hint skill-feedback"
+                    />
+                    <button type="button" id="add-skill-btn" class="btn btn-secondary">
+                      Add Skill
+                    </button>
+                  </div>
+                  <p class="field-hint" id="skill-hint">
+                    Press Enter or click Add Skill to include each entry. Use commas to add several at once.
+                  </p>
+                  <p class="field-error" id="skill-feedback" role="alert" hidden></p>
+
+                  <!-- Dynamic Skills Container -->
+                  <ul class="skills-list" id="skills-list" aria-label="Added technical skills" aria-live="polite"></ul>
+                  <p class="skills-empty" id="skills-empty">No technical skills added yet.</p>
+                </div>
+
+                <!-- Languages Known -->
+                <div class="field-group">
+                  <label for="languages" class="field-label">Languages Known</label>
+                  <input
+                    type="text"
+                    id="languages"
+                    name="languages"
+                    class="field-input"
+                    placeholder="e.g., English, Tamil, Hindi"
+                  />
+                </div>
+
+                <!-- Career Interests -->
+                <div class="field-group">
+                  <label for="career-interests" class="field-label">Career Interests</label>
+                  <input
+                    type="text"
+                    id="career-interests"
+                    name="careerInterests"
+                    class="field-input"
+                    placeholder="e.g., Web Engineering, UI Design, Data Science"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 4: ABOUT YOU -->
+            <section class="form-section" id="section-about" aria-labelledby="heading-about">
+              <header class="section-header">
+                <p class="section-eyebrow">Section 04</p>
+                <h2 id="heading-about" class="section-title">About You</h2>
+                <p class="section-desc">
+                  Add a personal voice with a concise biography, hobbies, and favourite activities.
+                </p>
+              </header>
+
+              <div class="field-grid">
+                <!-- Short Biography (500-character limit) -->
+                <div class="field-group field-full">
+                  <div class="label-row">
+                    <label for="bio" class="field-label">Short Biography</label>
+                    <span class="char-counter" id="bio-counter" aria-live="polite">0 / 500</span>
+                  </div>
+                  <textarea
+                    id="bio"
+                    name="bio"
+                    class="field-input field-textarea"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Write a brief introduction about who you are, what motivates you, and what you enjoy building..."
+                    aria-describedby="bio-counter error-bio"
+                  ></textarea>
+                  <p class="field-error" id="error-bio" role="alert" hidden></p>
+                </div>
+
+                <!-- Hobbies -->
+                <div class="field-group field-full">
+                  <label for="hobbies" class="field-label">Hobbies</label>
+                  <input
+                    type="text"
+                    id="hobbies"
+                    name="hobbies"
+                    class="field-input"
+                    placeholder="e.g., Sketching, Chess, Journaling, Gardening"
+                  />
+                </div>
+
+                <!-- Favourite Activities (Checkboxes) -->
+                <fieldset class="field-group field-full field-fieldset">
+                  <legend class="field-label">Favourite Activities</legend>
+                  <div class="choice-grid choice-grid-3">
+                    <label class="choice-tile">
+                      <input type="checkbox" name="activities" value="Reading" />
+                      <span class="choice-box" aria-hidden="true"></span>
+                      <span class="choice-text">Reading</span>
+                    </label>
+                    <label class="choice-tile">
+                      <input type="checkbox" name="activities" value="Travel" />
+                      <span class="choice-box" aria-hidden="true"></span>
+                      <span class="choice-text">Travel</span>
+                    </label>
+                    <label class="choice-tile">
+                      <input type="checkbox" name="activities" value="Music" />
+                      <span class="choice-box" aria-hidden="true"></span>
+                      <span class="choice-text">Music</span>
+                    </label>
+                    <label class="choice-tile">
+                      <input type="checkbox" name="activities" value="Coding" />
+                      <span class="choice-box" aria-hidden="true"></span>
+                      <span class="choice-text">Coding</span>
+                    </label>
+                    <label class="choice-tile">
+                      <input type="checkbox" name="activities" value="Photography" />
+                      <span class="choice-box" aria-hidden="true"></span>
+                      <span class="choice-text">Photography</span>
+                    </label>
+                    <label class="choice-tile">
+                      <input type="checkbox" name="activities" value="Sports" />
+                      <span class="choice-box" aria-hidden="true"></span>
+                      <span class="choice-text">Sports</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+            </section>
+
+            <!-- SECTION 5: SOCIAL AND CONTACT DETAILS -->
+            <section class="form-section" id="section-contact" aria-labelledby="heading-contact">
+              <header class="section-header">
+                <p class="section-eyebrow">Section 05</p>
+                <h2 id="heading-contact" class="section-title">Social and Contact Details</h2>
+                <p class="section-desc">
+                  Link your online presence and let others know the best way to reach you.
+                </p>
+              </header>
+
+              <div class="field-grid">
+                <!-- LinkedIn Profile URL -->
+                <div class="field-group field-full">
+                  <label for="linkedin" class="field-label">LinkedIn Profile URL</label>
+                  <input
+                    type="url"
+                    id="linkedin"
+                    name="linkedin"
+                    class="field-input"
+                    placeholder="https://linkedin.com/in/your-username"
+                    aria-describedby="error-linkedin"
+                  />
+                  <p class="field-error" id="error-linkedin" role="alert" hidden></p>
+                </div>
+
+                <!-- GitHub Profile URL -->
+                <div class="field-group">
+                  <label for="github" class="field-label">GitHub Profile URL</label>
+                  <input
+                    type="url"
+                    id="github"
+                    name="github"
+                    class="field-input"
+                    placeholder="https://github.com/your-username"
+                    aria-describedby="error-github"
+                  />
+                  <p class="field-error" id="error-github" role="alert" hidden></p>
+                </div>
+
+                <!-- Portfolio Website URL -->
+                <div class="field-group">
+                  <label for="portfolio" class="field-label">Portfolio Website URL</label>
+                  <input
+                    type="url"
+                    id="portfolio"
+                    name="portfolio"
+                    class="field-input"
+                    placeholder="https://yourportfolio.com"
+                    aria-describedby="error-portfolio"
+                  />
+                  <p class="field-error" id="error-portfolio" role="alert" hidden></p>
+                </div>
+
+                <!-- Preferred Contact Method (Radio Buttons) -->
+                <fieldset class="field-group field-full field-fieldset" aria-describedby="error-preferred-contact">
+                  <legend class="field-label">
+                    Preferred Contact Method <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span>
+                  </legend>
+                  <div class="choice-grid choice-grid-3">
+                    <label class="choice-tile choice-radio">
+                      <input type="radio" name="preferredContact" value="Email" />
+                      <span class="choice-dot" aria-hidden="true"></span>
+                      <span class="choice-text">Email</span>
+                    </label>
+                    <label class="choice-tile choice-radio">
+                      <input type="radio" name="preferredContact" value="Phone" />
+                      <span class="choice-dot" aria-hidden="true"></span>
+                      <span class="choice-text">Phone</span>
+                    </label>
+                    <label class="choice-tile choice-radio">
+                      <input type="radio" name="preferredContact" value="LinkedIn" />
+                      <span class="choice-dot" aria-hidden="true"></span>
+                      <span class="choice-text">LinkedIn</span>
+                    </label>
+                  </div>
+                  <p class="field-error" id="error-preferred-contact" role="alert" hidden></p>
+                </fieldset>
+              </div>
+            </section>
+
+            <!-- Inline Validation Summary (shown on submit if invalid) -->
+            <div class="form-alert" id="form-error-summary" role="alert" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M12 7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="12" cy="16.5" r="1" fill="currentColor" />
+              </svg>
+              <span id="form-error-summary-text"></span>
+            </div>
+
+            <!-- Form Submission & Utility Actions -->
+            <div class="form-actions">
+              <button type="button" id="reset-form-btn" class="btn btn-ghost-danger">
+                Reset Form
+              </button>
+              <div class="form-actions-right">
+                <button type="button" id="download-json-btn" class="btn btn-outline">
+                  Download JSON
+                </button>
+                <button type="submit" id="submit-profile-btn" class="btn btn-primary">
+                  Generate Profile
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- =============================================================== -->
+          <!-- Right Column: Sticky Live Profile Preview Card                  -->
+          <!-- =============================================================== -->
+          <aside class="preview-column" id="preview-panel" aria-label="Live profile preview">
+            <div class="preview-sticky">
+              <div class="preview-heading-row">
+                <h2 class="preview-heading">Live Preview</h2>
+                <span class="preview-caption">Updates as you type</span>
+              </div>
+
+              <article class="preview-card" id="preview-card">
+                <!-- Deep Burgundy Decorative Crest Header -->
+                <div class="preview-banner">
+                  <svg
+                    class="preview-banner-motif"
+                    viewBox="0 0 400 110"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="345" cy="18" r="72" stroke="#D5B16A" stroke-opacity="0.18" stroke-width="1" />
+                    <circle cx="345" cy="18" r="46" stroke="#D5B16A" stroke-opacity="0.14" stroke-width="1" />
+                    <line x1="0" y1="108" x2="400" y2="108" stroke="#B58E49" stroke-opacity="0.55" stroke-width="1.5" />
+                  </svg>
+                  <span class="preview-id-label" id="preview-id-label">Draft Profile</span>
+                </div>
+
+                <!-- Avatar & Primary Identity -->
+                <div class="preview-identity">
+                  <div class="preview-avatar-wrap">
+                    <img
+                      id="preview-photo"
+                      class="preview-photo"
+                      alt="Profile portrait preview"
+                      hidden
+                    />
+                    <span id="preview-initials" class="preview-initials" aria-hidden="true">PM</span>
+                  </div>
+
+                  <h3 id="preview-name" class="preview-name is-placeholder">Your Full Name</h3>
+                  <p id="preview-role" class="preview-role is-placeholder">Occupation · Experience level</p>
+                  <p id="preview-location" class="preview-location is-placeholder">City, Country</p>
+                </div>
+
+                <!-- Hairline-Separated Dossier Sections -->
+                <div class="preview-body">
+                  <!-- About -->
+                  <div class="preview-block">
+                    <h4 class="preview-block-title">About</h4>
+                    <p id="preview-bio" class="preview-text is-placeholder">
+                      Your short biography will appear here as you write it.
+                    </p>
+                  </div>
+
+                  <!-- Personal & Contact -->
+                  <div class="preview-block">
+                    <h4 class="preview-block-title">Personal &amp; Contact</h4>
+                    <dl class="preview-dl" id="preview-contact-list"></dl>
+                    <p class="preview-text is-placeholder" id="preview-contact-empty">
+                      No contact details entered yet.
+                    </p>
+                  </div>
+
+                  <!-- Education -->
+                  <div class="preview-block">
+                    <h4 class="preview-block-title">Education</h4>
+                    <div id="preview-education-content" hidden>
+                      <p class="preview-strong" id="preview-edu-primary"></p>
+                      <p class="preview-sub" id="preview-edu-secondary"></p>
+                      <p class="preview-text preview-achievements" id="preview-edu-achievements" hidden></p>
+                    </div>
+                    <p class="preview-text is-placeholder" id="preview-education-empty">
+                      Add your qualification and institution in Section 2.
+                    </p>
+                  </div>
+
+                  <!-- Skills & Career -->
+                  <div class="preview-block">
+                    <h4 class="preview-block-title">Skills &amp; Career</h4>
+                    <div id="preview-career-content" hidden>
+                      <p class="preview-skills-line" id="preview-skills-line" hidden></p>
+                      <dl class="preview-dl" id="preview-career-list"></dl>
+                    </div>
+                    <p class="preview-text is-placeholder" id="preview-career-empty">
+                      Add technical skills, languages, and career interests.
+                    </p>
+                  </div>
+
+                  <!-- Interests & Activities -->
+                  <div class="preview-block">
+                    <h4 class="preview-block-title">Interests &amp; Hobbies</h4>
+                    <dl class="preview-dl" id="preview-interests-list"></dl>
+                    <p class="preview-text is-placeholder" id="preview-interests-empty">
+                      Select favourite activities or share your hobbies.
+                    </p>
+                  </div>
+
+                  <!-- Social Links -->
+                  <div class="preview-block">
+                    <h4 class="preview-block-title">Links</h4>
+                    <div class="preview-links" id="preview-links-list" hidden></div>
+                    <p class="preview-text is-placeholder" id="preview-links-empty">
+                      LinkedIn, GitHub, and portfolio links appear here.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Preview Footer Quick Actions -->
+                <div class="preview-card-footer">
+                  <button type="button" id="preview-download-btn" class="text-action-btn">
+                    Download JSON
+                  </button>
+                  <button type="button" id="preview-copy-id-btn" class="text-action-btn" hidden>
+                    Copy Profile ID
+                  </button>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- Footer                                                              -->
+    <!-- =================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#top" class="brand-wordmark footer-wordmark">
+            <span class="brand-text">Profile<span class="brand-gold">Me</span></span>
+          </a>
+          <p class="footer-tagline">
+            A calm, modern space to craft, preview, and export your personal profile.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#section-personal">Personal</a>
+          <a href="#section-education">Education</a>
+          <a href="#section-professional">Professional</a>
+          <a href="#section-about">About</a>
+          <a href="#section-contact">Contact</a>
+          <a href="#top">Back to top</a>
+        </nav>
+
+        <p class="footer-copy">© 2026 ProfileMe. All data stays locally in your browser.</p>
+      </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- Success Popup Modal (shown after valid form submission)             -->
+    <!-- =================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="success-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="success-modal-title"
+      aria-describedby="success-modal-desc"
+      hidden
+    >
+      <div class="modal-dialog">
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="success-modal-close"
+          aria-label="Close success dialog"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="modal-medallion modal-medallion-success" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 12.5L9.8 17.2L19 7.5"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <h2 id="success-modal-title" class="modal-title">Profile Created Successfully</h2>
+        <p id="success-modal-desc" class="modal-desc"></p>
+
+        <div class="profile-id-box">
+          <span class="profile-id-caption">Unique Profile ID</span>
+          <div class="profile-id-row">
+            <code class="profile-id-value" id="modal-profile-id">PM-2026-000000</code>
+            <button type="button" id="modal-copy-id-btn" class="btn btn-secondary btn-sm">
+              Copy ID
+            </button>
+          </div>
+        </div>
+
+        <p class="modal-summary" id="modal-profile-summary"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="modal-review-btn" class="btn btn-outline">
+            Review Profile
+          </button>
+          <button type="button" id="modal-download-btn" class="btn btn-primary">
+            Download JSON
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- Reset Confirmation Modal                                            -->
+    <!-- =================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="reset-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reset-modal-title"
+      aria-describedby="reset-modal-desc"
+      hidden
+    >
+      <div class="modal-dialog modal-dialog-compact">
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="reset-modal-close"
+          aria-label="Close confirmation dialog"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="modal-medallion modal-medallion-danger" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 8V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="17" r="1.2" fill="currentColor" />
+            <path
+              d="M10.4 3.9L2.8 17.2C2.1 18.4 3 20 4.4 20H19.6C21 20 21.9 18.4 21.2 17.2L13.6 3.9C12.9 2.7 11.1 2.7 10.4 3.9Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <h2 id="reset-modal-title" class="modal-title">Reset the Profile Form?</h2>
+        <p id="reset-modal-desc" class="modal-desc">
+          This will clear every field, all added technical skills, your uploaded photo, any generated
+          profile ID, and the saved draft in this browser. This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" id="reset-cancel-btn" class="btn btn-outline">
+            Cancel
+          </button>
+          <button type="button" id="reset-confirm-btn" class="btn btn-danger">
+            Yes, Reset Form
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Non-blocking Toast Notification Container -->
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Main Vanilla JavaScript -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
